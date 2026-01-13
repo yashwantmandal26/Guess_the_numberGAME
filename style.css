@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap');
+
+/* Universal box-sizing for easier responsive design */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #6dd5ed, #2193b0);
+    color: #fff;
+    text-align: center;
+    overflow: hidden; /* Prevent scrollbars from background pattern */
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="25" cy="25" r="5" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="5" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+    animation: background-pattern 60s linear infinite;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+@keyframes background-pattern {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+.container {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%; /* Responsive width */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    color: #ffeb3b;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+p {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.game-area {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+input[type="number"] {
+    width: 80%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #ffeb3b, inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+button {
+    background: linear-gradient(45deg, #ffeb3b, #f7dc6f);
+    color: #333;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 80%;
+    max-width: 200px;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #f7dc6f, #ffeb3b);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#message {
+    margin-top: 25px;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #ffeb3b;
+    min-height: 1.5em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+#guessesMade, #guessesRemaining {
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+/* Media queries for better smartphone optimization */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8em;
+    }
+    .container {
+        padding: 30px 20px;
+        width: 95%; /* Slightly wider on very small screens */
+    }
+    input[type="number"], button {
+        width: 90%;
+        max-width: none; /* Allow buttons and input to take full width if needed */
+    }
+    p {
+        font-size: 1em; /* Slightly smaller text for paragraphs */
+    }
+    #message {
+        font-size: 1.1em; /* Adjust message font size */
+    }
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 1.5em; /* Even smaller heading for tiny screens */
+    }
+    .container {
+        padding: 20px 15px;
+    }
+    input[type="number"], button {
+        padding: 10px 15px; /* Smaller padding for inputs/buttons */
+        font-size: 1em;
+    }
+}
